@@ -35,17 +35,17 @@ Touch has its own software SPI connections. Leave the SD-card pins disconnected.
 
 ## First boot
 
-1. Download `weather-6.bin` from [Firmware v6](https://github.com/unicastbg/weather-station-ota/releases/tag/v6). Connect the NodeMCU using USB and flash at address `0x0`, replacing `COMx` with your serial port. [Espressif esptool instructions](https://docs.espressif.com/projects/esptool/en/latest/esp8266/esptool/basic-commands.html#write-binary-data-to-flash-write-flash)
+1. Download `weather-16.bin` from [Firmware 1.0.2](weather-16.bin). Connect the NodeMCU using USB and flash at address `0x0`, replacing `COMx` with your serial port. [Espressif esptool instructions](https://docs.espressif.com/projects/esptool/en/latest/esp8266/esptool/basic-commands.html#write-binary-data-to-flash-write-flash)
 
    ```sh
-   esptool --chip esp8266 --port COMx write-flash 0x0 weather-6.bin
+   esptool --chip esp8266 --port COMx write-flash 0x0 weather-16.bin
    ```
 
 2. Restart and follow the four touchscreen calibration targets. Press and hold each target, then lift your finger.
 3. On the touchscreen, open **Settings → Wi-Fi setup** to see the station's network name and password. Join that network and open [the setup page](http://192.168.4.1/) to select your 2.4 GHz home Wi-Fi and forecast location.
 4. Once connected, use the home IP shown on the Wi-Fi setup panel or in the serial log at 115200 baud. The web interface lets you configure the startup dashboard, carousel, time zone and night schedule.
 
-Check for firmware updates in the web settings. When the station finds a verified update, the bell on the Room dashboard opens the release highlights and touchscreen installer.
+Check for firmware updates in the web settings. When the station finds a verified update, Settings 2/2 > Firmware update opens the release highlights and touchscreen installer.
 
 ## Touchscreen previews
 
@@ -58,3 +58,15 @@ These captures come from the firmware's desktop simulator and use sample reading
 | Forecast | Clock |
 | --- | --- |
 | ![Forecast dashboard](docs/touchscreen-forecast.png) | ![Clock dashboard](docs/touchscreen-clock.png) |
+
+## Optional sensors (firmware 1.0.2)
+
+The firmware detects BME280 or BMP280 at startup and hides measurements the sensor cannot provide. A BMP280 has temperature and pressure only. Clock selections are preserved so they can be used again when supported hardware is attached.
+
+Optional SGP40 (0x59) and VEML7700 (0x10) breakouts share the existing 3.3 V I2C bus on D1/SCL and D2/SDA. When detected, VOC index and ambient lux appear in the web dashboard and on Settings 2/2. Use suitable distribution leads or a breadboard.
+
+SGP40 uses a 1 Hz VOC algorithm. A missed interval of two seconds or more restarts learning, including pauses caused by network requests. A BME280 supplies temperature/humidity compensation. Without both measurements the sensor uses 25 C and 50% RH defaults. VEML7700 reports lux; automatic backlight control needs additional hardware.
+
+These two optional physical sensors still require hardware verification. The firmware and web scripts compile, and the dashboard capability cases were checked.
+
+[Download the printable wiring and quick-start guide](docs/weather-station-quick-start.pdf).
