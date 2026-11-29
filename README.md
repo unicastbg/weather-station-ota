@@ -2,6 +2,8 @@
 
 A desktop weather station with indoor temperature, humidity and pressure, trends, an hourly forecast, and a full-screen clock. Use the touchscreen to switch dashboards and the local web interface to configure the station.
 
+[Read the quick user guide](docs/user-guide.md) for dashboards, Wi-Fi, night mode and everyday settings.
+
 ## Parts
 
 - LoLin NodeMCU V3 (ESP8266, 4 MB flash, CH340 USB serial).
@@ -67,7 +69,7 @@ Optional SGP40 (0x59) and VEML7700 (0x10) breakouts share the existing 3.3 V I2C
 
 SGP40 uses a 1 Hz VOC algorithm. A missed interval of two seconds or more restarts learning, including pauses caused by network requests. A BME280 supplies temperature/humidity compensation. Without both measurements the sensor uses 25 C and 50% RH defaults. VEML7700 reports lux; automatic backlight control needs additional hardware.
 
-These two optional physical sensors still require hardware verification. The firmware and web scripts compile, and the dashboard capability cases were checked.
+SGP40 readings have been tested on the reference station. VEML7700 support still needs a hardware test.
 
 [Download the printable wiring and quick-start guide](docs/weather-station-quick-start.pdf).
 ## Firmware 1.0.3
