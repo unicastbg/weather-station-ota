@@ -35,10 +35,10 @@ Touch has its own software SPI connections. Leave the SD-card pins disconnected.
 
 ## First boot
 
-1. Download `weather-17.bin` from [Firmware 1.0.3](weather-17.bin). Connect the NodeMCU using USB and flash at address `0x0`, replacing `COMx` with your serial port. [Espressif esptool instructions](https://docs.espressif.com/projects/esptool/en/latest/esp8266/esptool/basic-commands.html#write-binary-data-to-flash-write-flash)
+1. Download `weather-18.bin` from [Firmware 1.0.4](weather-18.bin). Connect the NodeMCU using USB and flash at address `0x0`, replacing `COMx` with your serial port. [Espressif esptool instructions](https://docs.espressif.com/projects/esptool/en/latest/esp8266/esptool/basic-commands.html#write-binary-data-to-flash-write-flash)
 
    ```sh
-   esptool --chip esp8266 --port COMx write-flash 0x0 weather-17.bin
+   esptool --chip esp8266 --port COMx write-flash 0x0 weather-18.bin
    ```
 
 2. Restart and follow the four touchscreen calibration targets. Press and hold each target, then lift your finger.
@@ -77,3 +77,7 @@ These two optional physical sensors still require hardware verification. The fir
 - Web VOC range guide: green 1-150 (Typical), amber 151-399 (Elevated), red 400-500 (Very high). Learning/unavailable is gray. This relative index is not a health or danger threshold; 100 is the recent baseline.
 
 SGP40 operation has been tested on the reference station. VEML7700 support remains physically untested.
+
+## Firmware 1.0.4
+
+Custom Clock layout colors now take priority in Clock-only night mode. Items using the default palette still turn amber, and automatic VOC status colors continue to follow the VOC index.
